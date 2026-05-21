@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #e05a88;
+  --color-accent-hover: #c43f6c;
+  --color-accent-light: #fff2f5;
+  --color-accent-bg: rgba(224, 90, 136, 0.05);
+  --color-accent-border: rgba(224, 90, 136, 0.15);
+  --color-accent-shadow: rgba(224, 90, 136, 0.2);
+}
+
+:root {
+  --bg: #fff5f7;
+  --text: #5c4a52;
+  --text-h: #3d222d;
+  --border: rgba(236, 218, 222, 0.5);
+  --card-bg: rgba(255, 255, 255, 0.6);
+  --card-border: rgba(255, 255, 255, 0.7);
+  --input-bg: rgba(255, 255, 255, 0.6);
+  --pill-bg: rgba(255, 255, 255, 0.6);
+  --pill-border: rgba(255, 200, 215, 0.4);
+  --sidebar-bg: rgba(255, 255, 255, 0.55);
+  --accent: #e05a88;
+  --accent-bg: rgba(224, 90, 136, 0.05);
+  --accent-border: rgba(224, 90, 136, 0.15);
+  --shadow: rgba(224, 90, 136, 0.03) 0 8px 32px 0;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 16px/150% var(--sans);
+  letter-spacing: 0.1px;
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── DARK MODE VARIABLES ────────────────────────────── */
+body.dark {
+  --bg: #0f0718;
+  --text: #d4b8d4;
+  --text-h: #f2e0ff;
+  --border: rgba(180, 100, 180, 0.15);
+  --card-bg: rgba(30, 14, 45, 0.75);
+  --card-border: rgba(180, 80, 180, 0.12);
+  --input-bg: rgba(25, 10, 38, 0.8);
+  --pill-bg: rgba(40, 18, 55, 0.7);
+  --pill-border: rgba(200, 80, 160, 0.2);
+  --sidebar-bg: rgba(22, 10, 34, 0.8);
+  --accent: #f06fa8;
+  --accent-bg: rgba(240, 111, 168, 0.08);
+  --accent-border: rgba(240, 111, 168, 0.2);
+  --shadow: rgba(240, 111, 168, 0.15) 0 8px 32px 0;
+  color-scheme: dark;
+
+  background: linear-gradient(135deg, #0f0718 0%, #180c28 40%, #1e0a2e 100%);
+  background-attachment: fixed;
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #fff5f7 0%, #fffbfc 50%, #f7f3fa 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  color: #5c4a52;
+  transition: background 0.5s ease, color 0.4s ease;
+}
+
+/* ─── SCROLLBARS ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(255, 240, 243, 0.4); }
+body.dark ::-webkit-scrollbar-track { background: rgba(20, 8, 30, 0.6); }
+::-webkit-scrollbar-thumb {
+  background: rgba(224, 90, 136, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(224, 90, 136, 0.5); }
+body.dark ::-webkit-scrollbar-thumb { background: rgba(240, 111, 168, 0.3); }
+
+/* ─── ROOT ───────────────────────────────────────────── */
+#root {
+  width: 100%;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* ─── DARK: CARDS ────────────────────────────────────── */
+body.dark .anime-card,
+body.dark .glass-card {
+  background: rgba(30, 12, 48, 0.85) !important;
+  border-color: rgba(200, 80, 160, 0.15) !important;
+  box-shadow: 0 8px 32px rgba(240, 111, 168, 0.06) !important;
+}
+
+body.dark .glass-panel {
+  background: rgba(22, 8, 38, 0.8) !important;
+  border-color: rgba(180, 80, 180, 0.12) !important;
+}
+
+/* ─── DARK: INPUTS ───────────────────────────────────── */
+body.dark input[type="text"] {
+  background: rgba(25, 10, 40, 0.85) !important;
+  border-color: rgba(200, 80, 160, 0.2) !important;
+  color: #f0d8f8 !important;
+}
+body.dark input[type="text"]::placeholder { color: rgba(180, 120, 180, 0.5) !important; }
+
+/* ─── DARK: GENRE FILTER PILLS ───────────────────────── */
+body.dark .genre-pill-inactive {
+  background: rgba(35, 14, 55, 0.7) !important;
+  border-color: rgba(200, 80, 160, 0.2) !important;
+  color: #c08abe !important;
+}
+body.dark .genre-pill-inactive:hover {
+  background: rgba(55, 20, 80, 0.8) !important;
+  color: #f0d8ff !important;
+}
+
+/* ─── DARK: BADGES ───────────────────────────────────── */
+body.dark .badge-default {
+  background: rgba(60, 20, 80, 0.6) !important;
+  border-color: rgba(200, 80, 160, 0.2) !important;
+  color: #e0a0d8 !important;
+}
+body.dark .badge-glow {
+  background: rgba(80, 20, 60, 0.9) !important;
+  border-color: rgba(240, 111, 168, 0.4) !important;
+  color: #ffb8da !important;
+  box-shadow: 0 0 12px rgba(240, 111, 168, 0.2) !important;
+}
+
+/* ─── DARK: SIDEBAR & WATCHLIST ─────────────────────── */
+body.dark .watchlist-item {
+  background: rgba(35, 12, 55, 0.6) !important;
+  border-color: rgba(200, 80, 160, 0.12) !important;
+}
+body.dark .watchlist-item:hover {
+  border-color: rgba(240, 111, 168, 0.25) !important;
+  background: rgba(50, 18, 75, 0.7) !important;
+}
+
+/* ─── DARK: TEXT OVERRIDES ───────────────────────────── */
+body.dark h1, body.dark h2, body.dark h3, body.dark h4 {
+  color: #f2e0ff !important;
+}
+body.dark p, body.dark span.body-text {
+  color: #c4a8c8 !important;
+}
+body.dark .text-neutral-500,
+body.dark .text-neutral-450,
+body.dark .text-neutral-400 {
+  color: #9a7aaa !important;
+}
+
+/* ─── DARK: PROGRESS BARS ────────────────────────────── */
+body.dark .progress-track {
+  background: rgba(60, 20, 80, 0.4) !important;
+}
+
+/* ─── DARK: STAT CARDS ───────────────────────────────── */
+body.dark .stat-icon-pink { background: rgba(80, 20, 60, 0.5) !important; }
+body.dark .stat-icon-rose  { background: rgba(80, 15, 55, 0.5) !important; }
+body.dark .stat-icon-purple{ background: rgba(50, 15, 80, 0.5) !important; }
+body.dark .stat-icon-amber { background: rgba(60, 30, 10, 0.5) !important; }
+
+/* ─── ANIMATIONS ─────────────────────────────────────── */
+@keyframes float {
+  0%   { transform: translateY(0px) rotate(0deg); }
+  50%  { transform: translateY(-8px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+@keyframes sakura-fall {
+  0%   { top: -10%; transform: translateX(0) rotate(0deg) scale(1); }
+  100% { top: 110%; transform: translateX(var(--horizontal-drift, 50px)) rotate(360deg) scale(0.8); }
+}
+.animate-sakura-fall { animation: sakura-fall linear infinite; }
+
+@keyframes orb-float-1 {
+  0%   { transform: translate(0px, 0px) scale(1); }
+  50%  { transform: translate(40px, -60px) scale(1.1); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+@keyframes orb-float-2 {
+  0%   { transform: translate(0px, 0px) scale(1); }
+  50%  { transform: translate(-50px, 40px) scale(0.95); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+.animate-orb-1 { animation: orb-float-1 25s ease-in-out infinite; }
+.animate-orb-2 { animation: orb-float-2 30s ease-in-out infinite; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* ─── GLASS PANEL ────────────────────────────────────── */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}

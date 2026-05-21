@@ -1,0 +1,27 @@
+[
+    {
+        "title": "One Piece",
+        "genre": "Action, Adventure, Fantasy",
+        "episodes": 1000
+    },
+    {
+        "title": "Attack on Titan",
+        "genre": "Action, Drama, Fantasy",
+        "episodes": 75
+    },
+    {
+        "title": "My Hero Academia",
+        "genre": "Action, Comedy, Superhero",
+        "episodes": 88
+    },
+    {
+        "title": "Demon Slayer",
+        "genre": "Action, Adventure, Fantasy",
+        "episodes": 26
+    },
+    {
+        "title": "Naruto",
+        "genre": "Action, Adventure, Fantasy",
+        "episodes": 220
+    }
+]
